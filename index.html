@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoneBuilders - Premium Real Estate Theme</title>
+    <!-- Fonts - The 2015 Standard: Open Sans & Roboto -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Roboto:300,400,700" rel="stylesheet">
+    <!-- Font Awesome 4.7.0 (The 2015 Classic) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        /* =========================================
+           RESET & BASIC 2015 WP STYLES
+           ========================================= */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #555;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            color: #333;
+            margin-top: 0;
+        }
+
+        a {
+            color: #e67e22;
+            /* Classic WP Theme Accent text */
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #d35400;
+        }
+
+        .container {
+            max-width: 1170px;
+            /* Bootstrap 3 Container Width */
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        /* BUTTONS - FLAT DESIGN */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            /* Slight radius */
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #e67e22;
+            color: #fff;
+            border: 2px solid #e67e22;
+        }
+
+        .btn-primary:hover {
+            background-color: #d35400;
+            border-color: #d35400;
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn-ghost:hover {
+            background-color: #fff;
+            color: #333;
+        }
+
+        /* SECTION HEADERS */
+        .section-title {
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .section-title span.line {
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: #e67e22;
+            margin: 20px auto 0;
+        }
+
+        /* =========================================
+           TOP BAR (WIDGET AREA)
+           ========================================= */
+        #top-bar {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 10px 0;
+            font-size: 13px;
+        }
+
+        .top-social {
+            float: right;
+        }
+
+        .top-social a {
+            margin-left: 15px;
+            color: #ecf0f1;
+        }
+
+        .top-info {
+            float: left;
+        }
+
+        .top-info i {
+            margin-right: 5px;
+            color: #e67e22;
+        }
+
+        /* =========================================
+           HEADER & NAVIGATION
+           ========================================= */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            /* Subtle shadow */
+            position: relative;
+            z-index: 100;
+        }
+
+        .navbar {
+            padding: 20px 0;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            text-transform: uppercase;
+            float: left;
+        }
+
+        .logo span {
+            color: #e67e22;
+        }
+
+        nav {
+            float: right;
+        }
+
+        nav ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        nav li {
+            display: inline-block;
+            margin-left: 25px;
+        }
+
+        nav a {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #555;
+        }
+
+        nav a.active {
+            color: #e67e22;
+        }
+
+        /* =========================================
+           HERO SLIDER (MOCKED)
+           ========================================= */
+        #hero-slider {
+            background: url('https://premiumgraph.vercel.app/thumb1.jpg') no-repeat center center scroll;
+            background-size: cover;
+            height: 600px;
+            position: relative;
+            display: flex;
+            /* Modern flexbox for centering, supported in 2015 */
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(44, 62, 80, 0.7);
+            /* Dark blue overlay */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #fff;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            color: #fff;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            font-weight: 300;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s;
+        }
+
+        /* =========================================
+           ABOUT / FEATURES (ICON BOXES)
+           ========================================= */
+        .feature-box {
+            text-align: center;
+            padding: 30px 20px;
+            transition: all 0.3s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            background: #f9f9f9;
+            color: #e67e22;
+            font-size: 32px;
+            margin: 0 auto 20px;
+            border: 1px solid #eee;
+            transition: all 0.3s;
+        }
+
+        .feature-box:hover .feature-icon {
+            background: #e67e22;
+            color: #fff;
+        }
+
+        .grid-3 {
+            display: flex;
+            /* Flexbox was safe-ish in 2015, floating is more authentic but flex matches modern browser rendering better */
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        /* =========================================
+           PARALLAX SECTION (CALL TO ACTION)
+           ========================================= */
+        #cta-parallax {
+            background: url('https://premiumgraph.vercel.app/hero-bg.png') fixed center center;
+            /* Fixed = Parallax */
+            background-size: cover;
+            padding: 100px 0;
+            position: relative;
+            text-align: center;
+            color: #fff;
+        }
+
+        #cta-parallax h2 {
+            color: #fff;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        /* =========================================
+           PORTFOLIO / PROJECTS
+           ========================================= */
+        #portfolio {
+            background: #f9f9f9;
+        }
+
+        .portfolio-filter {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .portfolio-filter button {
+            background: none;
+            border: none;
+            margin: 0 10px;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .portfolio-filter button.active {
+            color: #e67e22;
+        }
+
+        .portfolio-item {
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .portfolio-thumb {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-thumb img {
+            width: 100%;
+            display: block;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(230, 126, 34, 0.9);
+            opacity: 0;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .portfolio-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .portfolio-info p {
+            color: #999;
+            font-size: 13px;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .price-tag {
+            color: #e67e22;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* =========================================
+           FOOTER (WIDGETIZED)
+           ========================================= */
+        footer {
+            background: #222;
+            color: #999;
+            padding: 60px 0 0;
+            font-size: 14px;
+        }
+
+        .footer-widget h4 {
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 16px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .footer-links li {
+            border-bottom: 1px solid #333;
+            padding: 10px 0;
+            list-style: none;
+        }
+
+        .footer-links li a {
+            color: #999;
+        }
+
+        .footer-links li a:hover {
+            color: #e67e22;
+            padding-left: 5px;
+        }
+
+        /* Little nudge effect */
+
+        .footer-contact li {
+            margin-bottom: 15px;
+            list-style: none;
+        }
+
+        .footer-contact i {
+            color: #e67e22;
+            width: 25px;
+        }
+
+        .copyright {
+            background: #111;
+            padding: 20px 0;
+            margin-top: 60px;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-3 {
+                flex-direction: column;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                float: none;
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            nav li {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div id="top-bar">
+        <div class="container clearfix">
+            <div class="top-info">
+                <span><i class="fa fa-phone"></i> +91 98765 43210</span>
+                <span style="margin-left: 20px;"><i class="fa fa-envelope"></i> sales@stonebuilders.com</span>
+            </div>
+            <div class="top-social">
+                <a href="#"><i class="fa fa-facebook"></i></a>
+                <a href="#"><i class="fa fa-twitter"></i></a>
+                <a href="#"><i class="fa fa-linkedin"></i></a>
+                <a href="#"><i class="fa fa-google-plus"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER / NAV -->
+    <header>
+        <div class="container navbar clearfix">
+            <div class="logo">
+                <a href="index.php">
+                    <h1>Stone<span>Builders</span></h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.php" class="active">Home</a></li>
+                    <li><a href="about.php">About Us</a></li>
+                    <li><a href="properties.php">Properties</a></li>
+                    <li><a href="blog.php">Blog</a></li>
+                    <li><a href="contact.php">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SLIDER -->
+    <section id="hero-slider">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>Building Dreams Into Reality</h1>
+            <p>Premium 2BHK & 3BHK Residences starting at ₹85 Lakhs. Experience the art of fine living.</p>
+            <a href="#portfolio" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-ghost">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- FEATURES / AMENITIES -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Why Choose Us</h2>
+                <div class="line"></div>
+                <p style="margin-top: 15px; color: #777;">We offer world-class amenities and premium construction
+                    quality.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="col feature-box">
+                    <div class="feature-icon"><i class="fa fa-building-o"></i></div>
+                    <h3>Modern Design</h3>
+                    <p>Our apartments feature contemporary architecture with optimal space utilization.</p>
+                </div>
+                <div class="col feature-box">
+                    <div class="feature-icon"><i class="fa fa-tree"></i></div>
+                    <h3>Green Living</h3>
+                    <p>Surrounded by lush green parks and eco-friendly landscaping for a peaceful life.</p>
+                </div>
+                <div class="col feature-box">
+                    <div class="feature-icon"><i class="fa fa-shield"></i></div>
+                    <h3>24/7 Security</h3>
+                    <p>Advanced security systems including CCTV and manned gates for your safety.</p>
+                </div>
+            </div>
+
+            <div class="grid-3" style="margin-top: 30px;">
+                <div class="col feature-box">
+                    <div class="feature-icon"><i class="fa fa-wifi"></i></div>
+                    <h3>Smart Ready</h3>
+                    <p>Fiber-optic verified infrastructure ready for high-speed smart home integration.</p>
+                </div>
+                <div class="col feature-box">
+                    <div class="feature-icon"><i class="fa fa-car"></i></div>
+                    <h3>Ample Parking</h3>
+                    <p>Dedicated covered parking spaces for every residence unit plus visitor parking.</p>
+                </div>
+                <div class="col feature-box">
+                    <div class="feature-icon"><i class="fa fa-life-ring"></i></div>
+                    <h3>Swimming Pool</h3>
+                    <p>Luxurious rooftop infinity pool with temperature control systems.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PARALLAX CTA -->
+    <section id="cta-parallax">
+        <div class="container">
+            <h2>Book Your Site Visit Today!</h2>
+            <p>Limited units available for Emerald Heights. Don't miss this opportunity.</p>
+            <a href="#" class="btn btn-primary" style="margin-top: 30px;">Schedule Visit</a>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO / PROJECTS -->
+    <section id="portfolio" class="section-padding">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2>Our Latest Projects</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="portfolio-filter">
+                <button class="active">All</button>
+                <button>Residential</button>
+                <button>Commercial</button>
+                <button>Upcoming</button>
+            </div>
+
+            <div class="grid-3">
+                <!-- Project 1 -->
+                <div class="col portfolio-item">
+                    <div class="portfolio-thumb">
+                        <img src="https://premiumgraph.vercel.app/thumb1.jpg" alt="Project 1">
+                        <div class="portfolio-overlay">
+                            <a href="#" style="color:white; border: 2px solid white; padding: 10px 20px;">VIEW
+                                DETAILS</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Emerald Heights</h4>
+                        <p>2BHK Luxury Apartments</p>
+                        <div class="price-tag">₹85 Lakhs Onwards</div>
+                        <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+                        <span style="font-size: 12px; color: #999;"><i class="fa fa-bed"></i> 2 Beds &nbsp;|&nbsp; <i
+                                class="fa fa-square-o"></i> 1150 sq.ft</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="col portfolio-item">
+                    <div class="portfolio-thumb">
+                        <img src="https://premiumgraph.vercel.app/thumb2.jpg" alt="Project 2">
+                        <div class="portfolio-overlay">
+                            <a href="#" style="color:white; border: 2px solid white; padding: 10px 20px;">VIEW
+                                DETAILS</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Sapphire Towers</h4>
+                        <p>3BHK Premium Homes</p>
+                        <div class="price-tag">₹1.25 Cr Onwards</div>
+                        <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+                        <span style="font-size: 12px; color: #999;"><i class="fa fa-bed"></i> 3 Beds &nbsp;|&nbsp; <i
+                                class="fa fa-square-o"></i> 1650 sq.ft</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="col portfolio-item">
+                    <div class="portfolio-thumb">
+                        <img src="https://premiumgraph.vercel.app/floor_plan_2bhk.jpg" alt="Project 3"
+                            style="height: 233px; object-fit: cover;">
+                        <div class="portfolio-overlay">
+                            <a href="#" style="color:white; border: 2px solid white; padding: 10px 20px;">VIEW
+                                DETAILS</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Opal Gardens</h4>
+                        <p>Ultra Luxury Estates</p>
+                        <div class="price-tag">₹1.45 Cr Onwards</div>
+                        <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+                        <span style="font-size: 12px; color: #999;"><i class="fa fa-bed"></i> 3 Beds &nbsp;|&nbsp; <i
+                                class="fa fa-square-o"></i> 1850 sq.ft</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS (Static) -->
+    <section class="section-padding text-center" style="background: white;">
+        <div class="container">
+            <i class="fa fa-quote-left" style="font-size: 40px; color: #ddd; margin-bottom: 20px;"></i>
+            <h3 style="font-style: italic; color: #777; font-weight: 300; max-width: 800px; margin: 0 auto 20px;">"We
+                bought our dream home at Emerald Heights. The build quality and amenities are simply world-class. Highly
+                recommended builder."</h3>
+            <div style="font-weight: 700; color: #333;">- Rahul Sharma</div>
+            <div style="font-size: 12px; color: #e67e22;">HAPPY CUSTOMER</div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="grid-3" style="gap: 50px;">
+                <!-- About Widget -->
+                <div class="col footer-widget">
+                    <h4>About StoneBuilders</h4>
+                    <p>StoneBuilders has been a pioneer in the real estate industry for over 20 years. We are committed
+                        to delivering quality and excellence in every brick we lay.</p>
+                </div>
+
+                <!-- Links Widget -->
+                <div class="col footer-widget">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links" style="padding: 0; margin: 0;">
+                        <li><a href="#"><i class="fa fa-angle-right"></i> Our Projects</a></li>
+                        <li><a href="#"><i class="fa fa-angle-right"></i> Services</a></li>
+                        <li><a href="#"><i class="fa fa-angle-right"></i> Testimonials</a></li>
+                        <li><a href="#"><i class="fa fa-angle-right"></i> Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Widget -->
+                <div class="col footer-widget">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-contact" style="padding: 0; margin: 0;">
+                        <li><i class="fa fa-map-marker"></i> 123 Luxury Lane, Finetown, City - 560001</li>
+                        <li><i class="fa fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fa fa-envelope"></i> sales@stonebuilders.com</li>
+                        <li><i class="fa fa-clock-o"></i> Mon - Sat: 9:00 AM - 6:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <div class="container">
+                <p>&copy; 2015 StoneBuilders Pvt Ltd. Theme by <a href="#">BKRSNA.DEV</a></p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
